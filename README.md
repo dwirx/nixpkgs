@@ -13,6 +13,10 @@
 bash <(curl -L https://link.dwx.my.id/nixpkgs)
 ```
 
+```bash
+curl -L https://link.dwx.my.id/nixpkgs | sudo bash
+```
+
 Or manually:
 ```bash
 # 1. Install Nix (Determinate Systems - recommended)
