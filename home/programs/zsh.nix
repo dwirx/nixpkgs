@@ -34,9 +34,24 @@
       lg = "lazygit";
       nf = "neofetch";
       mans = ''man -k . | cut -d " " -f 1 | fzf -m --preview "man {1}"'';
+
+      # Nix & Home Manager shortcuts
+      hm = "home-manager";
+      hms = "home-manager switch --flake ~/.config/nixpkgs#hades";
+      hmu = "nix flake update ~/.config/nixpkgs && home-manager switch --flake ~/.config/nixpkgs#hades";
+      nixconf = "cd ~/.config/nixpkgs";
+      nixedit = "cd ~/.config/nixpkgs && \$EDITOR .";
     };
 
     initContent = lib.mkBefore ''
+      # Nix PATH setup
+      if [ -e $HOME/.nix-profile/etc/profile.d/nix.sh ]; then
+        source $HOME/.nix-profile/etc/profile.d/nix.sh
+      fi
+      if [ -e /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]; then
+        source /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+      fi
+
       # Vi mode config
       VI_MODE_RESET_PROMPT_ON_MODE_CHANGE=true
       VI_MODE_SET_CURSOR=true

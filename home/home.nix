@@ -7,7 +7,7 @@
   };
 
   imports = [
-    ./packages.nix
+    ./packages
     ./programs
   ];
 }
