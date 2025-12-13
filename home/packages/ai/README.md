@@ -1,49 +1,87 @@
 # 🤖 AI CLI Tools
 
-AI-powered command line tools untuk coding assistance.
+AI-powered command line tools untuk coding assistance - **Semua tersedia di nixpkgs!**
 
-## 📦 Available Tools
+## 📦 Available Tools (All from nixpkgs)
 
 ### ✅ Gemini CLI
-**Google's AI Terminal Assistant**
-- **Package**: `@google/gemini-cli` (npm)
+**Google's AI Terminal Assistant** - **ACTIVE**
+- **Package**: `gemini-cli` (nixpkgs)
+- **Command**: `gemini`
 - **Features**: 
   - 1M token context window
   - Free tier: 60 requests/min, 1000/day
-  - Multimodal support
+  - Multimodal support (images, video, audio)
   - Code analysis & generation
-- **Usage**: `gemini "your prompt"`
-- **Requires**: Node.js enabled
+- **License**: Apache 2.0
+- **Docs**: https://github.com/google-gemini/gemini-cli
 
-### ✅ Aider
+### ○ Claude Code  
+**Anthropic's AI Coding Assistant**
+- **Package**: `claude-code` (nixpkgs)
+- **Command**: `claude`
+- **Features**:
+  - Understands your codebase
+  - Agentic coding capabilities
+  - Fast and powerful
+- **License**: Unfree (requires `allowUnfree = true`)
+- **Docs**: https://docs.anthropic.com/en/docs/claude-code
+
+### ○ Cursor CLI
+**AI-Powered Terminal from Cursor**
+- **Package**: `cursor-cli` (nixpkgs)
+- **Command**: `cursor-agent`
+- **Features**:
+  - AI chat in terminal
+  - Code generation
+  - Terminal integration
+- **License**: Unfree
+- **Docs**: https://cursor.com/cli
+
+### ○ Aider
 **AI Pair Programming**
-- **Package**: `aider-chat` (pip)
+- **Package**: `aider-chat` (nixpkgs)
+- **Command**: `aider <files>`
 - **Features**:
   - Edit files directly
   - Git integration
-  - Support multiple AI models (GPT-4, Claude, etc)
+  - Support GPT-4, Claude, and more
   - Code refactoring
-- **Usage**: `aider <files>`
+- **License**: Apache 2.0
 - **Docs**: https://aider.chat
 
-### ✅ GitHub Copilot CLI
-**GitHub AI Assistant**
-- **Package**: `@githubnext/github-copilot-cli` (npm)
+### ○ Codex
+**Lightweight Coding Agent**
+- **Package**: `codex` (nixpkgs)
+- **Command**: `codex`
 - **Features**:
-  - Command suggestions
-  - Explain shell commands
-  - Generate scripts
-- **Requires**: GitHub Copilot subscription
+  - Terminal-based AI coding assistance
+  - Lightweight and fast
+- **License**: Apache 2.0
+
+### ○ OpenCode
+**Terminal AI Coding Agent**
+- **Package**: `opencode` (nixpkgs)
+- **Command**: `opencode`
+- **Features**:
+  - TypeScript/JavaScript core
+  - Go-based TUI
+  - Interactive AI experience
+- **License**: MIT
+- **Docs**: https://github.com/opencode-ai/opencode
 
 ## 🚀 Activation
 
-Edit `ai-config.nix`:
+Edit `home/packages/ai-config.nix`:
 
 ```nix
 {
-  enableGeminiCLI = true;   # Google Gemini CLI
-  enableAider = true;        # AI pair programming
-  enableCopilotCLI = false;  # GitHub Copilot (requires subscription)
+  enableGeminiCLI = true;    # Google Gemini CLI ✓
+  enableClaudeCode = false;  # Anthropic Claude
+  enableCursorCLI = false;   # Cursor CLI
+  enableOpenCode = false;    # OpenCode
+  enableCodex = false;       # Codex
+  enableAider = false;       # Aider
 }
 ```
 
@@ -56,11 +94,23 @@ Then rebuild:
 
 ### Gemini CLI
 ```bash
-# Authenticate with Google account
+# Authenticate with Google account (free)
 gemini auth login
 
 # Test it
 gemini "explain this code"
+
+# Interactive mode
+gemini
+```
+
+### Claude Code
+```bash
+# Set API key
+export ANTHROPIC_API_KEY="your-key"
+
+# Use it
+claude "your prompt"
 ```
 
 ### Aider
@@ -69,34 +119,12 @@ gemini "explain this code"
 export OPENAI_API_KEY="your-key"
 export ANTHROPIC_API_KEY="your-key"
 
-# Start aider
+# Start aider with files
 aider myfile.py
+
+# Edit with message
+aider --message "add error handling" myfile.py
 ```
-
-### GitHub Copilot CLI
-```bash
-# Authenticate
-github-copilot-cli auth
-
-# Use it
-github-copilot-cli suggest "list files"
-```
-
-## 🔒 Other AI CLI Tools
-
-**Claude Code** (Anthropic)
-```bash
-# Install separately
-curl -sL https://install.anthropic.com | sh
-
-# Usage
-claude "your prompt"
-```
-
-**Cursor CLI** (Cursor IDE)
-- Built-in with Cursor IDE
-- Install Cursor IDE from https://cursor.com
-- CLI: `cursor-agent`
 
 ## 🎯 Use Cases
 

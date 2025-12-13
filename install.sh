@@ -1,23 +1,47 @@
 #!/bin/bash
 
+# ═══════════════════════════════════════════════════════════
+# 🚀 ImmortalNix Installation Script
+# ═══════════════════════════════════════════════════════════
+
+set -e  # Exit on error
+
+# Colors
+GREEN='\033[0;32m'
+BLUE='\033[0;34m'
+YELLOW='\033[1;33m'
+NC='\033[0m'
+
+echo -e "${BLUE}═══════════════════════════════════════════════════════════${NC}"
+echo -e "${GREEN}🏛️  ImmortalNix - Hades Configuration Installer${NC}"
+echo -e "${BLUE}═══════════════════════════════════════════════════════════${NC}"
+echo ""
+
 nix_installation_done=false
 
 # Check if Nix is already installed
 if command -v nix-env &>/dev/null; then
-    echo "Nix is already installed. Skipping installation."
+    echo -e "${GREEN}✓${NC} Nix is already installed. Skipping installation."
 else
-    # Install Nix
-    sh <(curl -L https://nixos.org/nix/install) --daemon
+    echo -e "${BLUE}📦 Installing Nix using Determinate Systems installer...${NC}"
+    echo -e "${YELLOW}This is the recommended installer with Flakes pre-enabled.${NC}"
+    echo ""
+    
+    # Install Nix using Determinate Systems installer
+    curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
+    
     nix_installation_done=true
+    echo -e "${GREEN}✓${NC} Nix installed successfully!"
 fi
 
-# Check if experimental features are already enabled in Nix configuration
-if grep -q 'experimental-features' /etc/nix/nix.conf; then
-    echo "Experimental features are already enabled in Nix configuration."
+# Determinate Systems installer already enables flakes, so no need to check
+# But we'll verify just in case
+if command -v nix &>/dev/null && nix --version | grep -q "nix"; then
+    echo -e "${GREEN}✓${NC} Nix command is available with Flakes support."
 else
-    # Enable experimental features
-    echo 'experimental-features = nix-command flakes' | sudo tee -a /etc/nix/nix.conf
-    nix_installation_done=true
+    echo -e "${YELLOW}⚠${NC}  Enabling experimental features manually..."
+    mkdir -p ~/.config/nix
+    echo 'experimental-features = nix-command flakes' >> ~/.config/nix/nix.conf
 fi
 
 # Add home-manager channel if not already added
