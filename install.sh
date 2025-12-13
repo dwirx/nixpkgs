@@ -1,94 +1,120 @@
 #!/bin/bash
-
 # ═══════════════════════════════════════════════════════════
-# 🚀 ImmortalNix Installation Script
+# 🔧 Home Manager Rebuild Script
+# ═══════════════════════════════════════════════════════════
+# Usage: ./hm-rebuild.sh [update]
+# 
+# Examples:
+#   ./hm-rebuild.sh        # Rebuild only
+#   ./hm-rebuild.sh update # Update flake & rebuild
 # ═══════════════════════════════════════════════════════════
 
 set -e  # Exit on error
 
 # Colors
 GREEN='\033[0;32m'
-BLUE='\033[0;34m'
 YELLOW='\033[1;33m'
+RED='\033[0;31m'
+BLUE='\033[0;34m'
 NC='\033[0m'
 
-echo -e "${BLUE}═══════════════════════════════════════════════════════════${NC}"
-echo -e "${GREEN}🏛️  ImmortalNix - Hades Configuration Installer${NC}"
-echo -e "${BLUE}═══════════════════════════════════════════════════════════${NC}"
-echo ""
+# Ensure Nix is in PATH
+export PATH="$HOME/.nix-profile/bin:/nix/var/nix/profiles/default/bin:$PATH"
 
-nix_installation_done=false
+# Check if we're in the right directory
+if [ ! -f "flake.nix" ]; then
+    echo -e "${RED}❌ Error: flake.nix not found!${NC}"
+    echo -e "${YELLOW}Please run this script from nixpkgs directory${NC}"
+    exit 1
+fi
 
-# Check if Nix is already installed
-if command -v nix-env &>/dev/null; then
-    echo -e "${GREEN}✓${NC} Nix is already installed. Skipping installation."
-else
-    echo -e "${BLUE}📦 Installing Nix using Determinate Systems installer...${NC}"
-    echo -e "${YELLOW}This is the recommended installer with Flakes pre-enabled.${NC}"
+# Update if requested
+if [ "$1" = "update" ]; then
+    echo -e "${BLUE}🔄 Updating Nix Flake inputs...${NC}"
+    nix flake update
     echo ""
-    
-    # Install Nix using Determinate Systems installer
-    curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
-    
-    nix_installation_done=true
-    echo -e "${GREEN}✓${NC} Nix installed successfully!"
 fi
 
-# Determinate Systems installer already enables flakes, so no need to check
-# But we'll verify just in case
-if command -v nix &>/dev/null && nix --version | grep -q "nix"; then
-    echo -e "${GREEN}✓${NC} Nix command is available with Flakes support."
+# Show dev tools status
+echo -e "${BLUE}📦 Development Tools:${NC}"
+if grep -q "enableNodeJS = true" home/packages/dev-config.nix; then
+    echo -e "  ${GREEN}✓${NC} Node.js"
 else
-    echo -e "${YELLOW}⚠${NC}  Enabling experimental features manually..."
-    mkdir -p ~/.config/nix
-    echo 'experimental-features = nix-command flakes' >> ~/.config/nix/nix.conf
+    echo -e "  ${YELLOW}○${NC} Node.js"
 fi
 
-# Add home-manager channel if not already added
-if nix-channel --list | grep -q 'home-manager'; then
-    echo "Home-manager channel already added."
+if grep -q "enableBun = true" home/packages/dev-config.nix; then
+    echo -e "  ${GREEN}✓${NC} Bun"
 else
-    # Add home-manager channel
-    nix-channel --add https://github.com/nix-community/home-manager/archive/master.tar.gz home-manager
-    nix_installation_done=true
+    echo -e "  ${YELLOW}○${NC} Bun"
 fi
 
-# Update channels
-nix-channel --update
-
-# Check if nixpkgs repository already exists
-nixpkgs_dir="$HOME/.config/nixpkgs"
-if [ -d "$nixpkgs_dir" ]; then
-    echo "nixpkgs repository already exists in $nixpkgs_dir. Skipping clone."
+if grep -q "enableRust = true" home/packages/dev-config.nix; then
+    echo -e "  ${GREEN}✓${NC} Rust"
 else
-    echo "Choose how you want to clone the nixpkgs repository:"
-    echo "1. Clone using HTTPS"
-    echo "2. Clone using SSH"
-    read -rp "Enter your choice: " clone_option
-
-    case $clone_option in
-        1)
-            echo "Cloning nixpkgs repository using HTTPS..."
-            git clone https://github.com/dwirx/nixpkgs.git "$nixpkgs_dir"
-            ;;
-        2)
-            echo "Cloning nixpkgs repository using SSH..."
-            git clone git@github.com:dwirx/nixpkgs.git "$nixpkgs_dir"
-            ;;
-        *)
-            echo "Invalid option. Cloning using HTTPS by default."
-            echo "Cloning nixpkgs repository using HTTPS..."
-            git clone https://github.com/dwirx/nixpkgs.git "$nixpkgs_dir"
-            ;;
-    esac
+    echo -e "  ${YELLOW}○${NC} Rust"
 fi
 
-# Install home-manager if Nix installation was done or home-manager is not installed
-if [ "$nix_installation_done" = true ] || ! command -v home-manager &>/dev/null; then
-    nix-shell '<home-manager>' -A install
-    echo "Installation completed. Restarting shell..."
-    exec bash
+if grep -q "enablePython = true" home/packages/dev-config.nix; then
+    echo -e "  ${GREEN}✓${NC} Python"
 else
-    echo "No new installation performed. Skipping shell restart."
+    echo -e "  ${YELLOW}○${NC} Python"
 fi
 
+if grep -q "enableGo = true" home/packages/dev-config.nix; then
+    echo -e "  ${GREEN}✓${NC} Go"
+else
+    echo -e "  ${YELLOW}○${NC} Go"
+fi
+
+# Show AI tools status
+echo ""
+echo -e "${BLUE}🤖 AI CLI Tools:${NC}"
+if grep -q "enableGeminiCLI = true" home/packages/ai-config.nix; then
+    echo -e "  ${GREEN}✓${NC} Gemini CLI"
+else
+    echo -e "  ${YELLOW}○${NC} Gemini CLI"
+fi
+
+if grep -q "enableClaudeCode = true" home/packages/ai-config.nix; then
+    echo -e "  ${GREEN}✓${NC} Claude Code"
+else
+    echo -e "  ${YELLOW}○${NC} Claude Code"
+fi
+
+if grep -q "enableCursorCLI = true" home/packages/ai-config.nix; then
+    echo -e "  ${GREEN}✓${NC} Cursor CLI"
+else
+    echo -e "  ${YELLOW}○${NC} Cursor CLI"
+fi
+
+if grep -q "enableOpenCode = true" home/packages/ai-config.nix; then
+    echo -e "  ${GREEN}✓${NC} OpenCode"
+else
+    echo -e "  ${YELLOW}○${NC} OpenCode"
+fi
+
+if grep -q "enableCodex = true" home/packages/ai-config.nix; then
+    echo -e "  ${GREEN}✓${NC} Codex"
+else
+    echo -e "  ${YELLOW}○${NC} Codex"
+fi
+
+if grep -q "enableAider = true" home/packages/ai-config.nix; then
+    echo -e "  ${GREEN}✓${NC} Aider"
+else
+    echo -e "  ${YELLOW}○${NC} Aider"
+fi
+
+echo ""
+echo -e "${GREEN}🚀 Rebuilding Home Manager Configuration...${NC}"
+
+# Add changes to git (required for flake)
+git add -A
+
+# Run home-manager switch with automatic backup
+nix run home-manager/release-25.05 -- switch --flake .#hades --impure -b backup
+
+echo ""
+echo -e "${GREEN}✅ Home Manager rebuild complete!${NC}"
+echo -e "${YELLOW}💡 Tip: Run 'exec zsh' or restart your terminal to apply changes${NC}"
