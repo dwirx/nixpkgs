@@ -6,13 +6,14 @@
 # ═══════════════════════════════════════════════════════════
 
 {
-  # Node.js Development (nodejs, npm, npx)
-  enableNodeJS = false;
+  # Node.js Development (nodejs, npm, npx, pnpm)
+  enableNodeJS = true;
   
   # Rust Development (cargo, rustc, rust-analyzer, clippy, rustfmt)
   enableRust = false;
   
   # Bun JavaScript Runtime (alternatif Node.js yang lebih cepat)
+  # NOTE: Bun memerlukan CPU dengan AVX2 support
   enableBun = false;
   
   # Python Development (python3, pip)
