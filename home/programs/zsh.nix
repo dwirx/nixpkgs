@@ -1,14 +1,33 @@
-{ lib, ... }: {
+{ lib, pkgs, ... }: {
   programs.zsh = {
     enable = true;
+    
+    # Enable autosuggestions & syntax highlighting (native Home Manager)
     autosuggestion.enable = true;
     enableCompletion = true;
     syntaxHighlighting.enable = true;
+    
+    # Vi mode as default
     defaultKeymap = "viins";
+    
+    # History configuration
+    history = {
+      size = 10000;
+      path = "$HOME/.zsh_history";
+      ignoreDups = true;
+      share = true;
+    };
 
     oh-my-zsh = {
       enable = true;
-      plugins = [ "git" "sudo" "vi-mode" "z" ];
+      plugins = [
+        "git"           # Git aliases & completions
+        "sudo"          # Press ESC twice to add sudo
+        "vi-mode"       # Vi mode indicator
+        "z"             # Jump to frequent directories
+        "colored-man-pages"  # Colorful man pages
+        "command-not-found"  # Suggest package for missing commands
+      ];
     };
 
     shellAliases = {
