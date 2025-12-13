@@ -36,35 +36,74 @@ if [ "$1" = "update" ]; then
 fi
 
 # Show dev tools status
-echo -e "${BLUE}📦 Current Development Tools Configuration:${NC}"
+echo -e "${BLUE}📦 Development Tools:${NC}"
 if grep -q "enableNodeJS = true" home/packages/dev-config.nix; then
     echo -e "  ${GREEN}✓${NC} Node.js"
 else
-    echo -e "  ${YELLOW}○${NC} Node.js (disabled)"
+    echo -e "  ${YELLOW}○${NC} Node.js"
 fi
 
 if grep -q "enableBun = true" home/packages/dev-config.nix; then
     echo -e "  ${GREEN}✓${NC} Bun"
 else
-    echo -e "  ${YELLOW}○${NC} Bun (disabled)"
+    echo -e "  ${YELLOW}○${NC} Bun"
 fi
 
 if grep -q "enableRust = true" home/packages/dev-config.nix; then
     echo -e "  ${GREEN}✓${NC} Rust"
 else
-    echo -e "  ${YELLOW}○${NC} Rust (disabled)"
+    echo -e "  ${YELLOW}○${NC} Rust"
 fi
 
 if grep -q "enablePython = true" home/packages/dev-config.nix; then
     echo -e "  ${GREEN}✓${NC} Python"
 else
-    echo -e "  ${YELLOW}○${NC} Python (disabled)"
+    echo -e "  ${YELLOW}○${NC} Python"
 fi
 
 if grep -q "enableGo = true" home/packages/dev-config.nix; then
     echo -e "  ${GREEN}✓${NC} Go"
 else
-    echo -e "  ${YELLOW}○${NC} Go (disabled)"
+    echo -e "  ${YELLOW}○${NC} Go"
+fi
+
+# Show AI tools status
+echo ""
+echo -e "${BLUE}🤖 AI CLI Tools:${NC}"
+if grep -q "enableGeminiCLI = true" home/packages/ai-config.nix; then
+    echo -e "  ${GREEN}✓${NC} Gemini CLI"
+else
+    echo -e "  ${YELLOW}○${NC} Gemini CLI"
+fi
+
+if grep -q "enableClaudeCode = true" home/packages/ai-config.nix; then
+    echo -e "  ${GREEN}✓${NC} Claude Code"
+else
+    echo -e "  ${YELLOW}○${NC} Claude Code"
+fi
+
+if grep -q "enableCursorCLI = true" home/packages/ai-config.nix; then
+    echo -e "  ${GREEN}✓${NC} Cursor CLI"
+else
+    echo -e "  ${YELLOW}○${NC} Cursor CLI"
+fi
+
+if grep -q "enableOpenCode = true" home/packages/ai-config.nix; then
+    echo -e "  ${GREEN}✓${NC} OpenCode"
+else
+    echo -e "  ${YELLOW}○${NC} OpenCode"
+fi
+
+if grep -q "enableCodex = true" home/packages/ai-config.nix; then
+    echo -e "  ${GREEN}✓${NC} Codex"
+else
+    echo -e "  ${YELLOW}○${NC} Codex"
+fi
+
+if grep -q "enableAider = true" home/packages/ai-config.nix; then
+    echo -e "  ${GREEN}✓${NC} Aider"
+else
+    echo -e "  ${YELLOW}○${NC} Aider"
 fi
 
 echo ""
